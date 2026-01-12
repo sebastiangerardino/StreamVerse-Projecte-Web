@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Metadatos básicos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Metadatos -->
+    <meta name="description"
+        content="StreamVerse, el servicio de streaming de próxima generación. Lanzamiento en 2026.">
+    <meta name="keywords" content="streaming, StreamVerse, películas, series, contenido, 4K, HD, streaming service">
+    <meta name="author" content="Sebastian Gerardino Padilla">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="imgs/favicon.png">
+    <link rel="apple-touch-icon" href="imgs/favicon.png">
+
+    <title>StreamVerse, Servicios de Streaming. Próximamente en 2026</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .difuminado-inicio {
+            position: relative;
+            background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 100%);
+        }
+
+        .difuminado-inicio::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 60vw;
+            height: 60vh;
+            background: radial-gradient(circle, #FFB217 0%, rgba(248, 198, 98, 0.10) 40%, transparent 80%);
+            filter: blur(295px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .streamversetext {
+            color: #F8C662;
+        }
+
+        /* shadow boxes de estrellas */
+        .stars-white {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow:
+                150px 200px white, 300px 100px white, 450px 300px white, 600px 150px white, 750px 250px white,
+                900px 50px white, 100px 400px white, 250px 500px white, 400px 450px white, 550px 550px white,
+                700px 600px white, 850px 500px white, 1000px 400px white, 1150px 300px white, 1300px 200px white,
+                200px 600px white, 350px 650px white, 500px 700px white, 650px 750px white, 800px 650px white,
+                950px 700px white, 1100px 750px white, 1250px 650px white, 50px 150px white, 175px 75px white,
+                325px 225px white, 475px 175px white, 625px 125px white, 775px 275px white, 925px 225px white,
+                1075px 175px white, 1225px 125px white, 125px 325px white, 275px 375px white, 425px 425px white,
+                575px 475px white, 725px 525px white, 875px 575px white, 1025px 625px white, 1175px 575px white,
+                75px 550px white, 225px 500px white, 375px 600px white, 525px 650px white, 675px 700px white,
+                825px 750px white, 975px 800px white, 1125px 850px white, 1275px 800px white, 1400px 750px white,
+                1500px 650px white, 1600px 550px white, 1700px 450px white, 1800px 350px white, 1900px 250px white,
+                100px 50px white, 200px 150px white, 300px 250px white, 400px 350px white, 500px 450px white;
+            animation: twinkle 3s infinite;
+        }
+
+        .stars-golden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow:
+                150px 200px #C5BA7A, 300px 100px #C5BA7A, 450px 300px #C5BA7A, 600px 150px #C5BA7A, 750px 250px #C5BA7A,
+                900px 50px #C5BA7A, 100px 400px #C5BA7A, 250px 500px #C5BA7A, 400px 450px #C5BA7A, 550px 550px #C5BA7A,
+                700px 600px #C5BA7A, 850px 500px #C5BA7A, 1000px 400px #C5BA7A, 1150px 300px #C5BA7A, 1300px 200px #C5BA7A,
+                200px 600px #e6cb30, 350px 650px #C5BA7A, 500px 700px #C5BA7A, 650px 750px #C5BA7A, 800px 650px #C5BA7A,
+                950px 700px #C5BA7A, 1100px 750px #C5BA7A, 1250px 650px #C5BA7A, 50px 150px #C5BA7A, 175px 75px #C5BA7A,
+                325px 225px #C5BA7A, 475px 175px #C5BA7A, 625px 125px #C5BA7A, 775px 275px #C5BA7A, 925px 225px #C5BA7A,
+                1075px 175px #C5BA7A, 1225px 125px #C5BA7A, 125px 325px #C5BA7A, 275px 375px #C5BA7A, 425px 425px #C5BA7A,
+                575px 475px #C5BA7A, 725px 525px #C5BA7A, 875px 575px #C5BA7A, 1025px 625px #C5BA7A, 1175px 575px #C5BA7A,
+                75px 550px #C5BA7A, 225px 500px #C5BA7A, 375px 600px #C5BA7A, 525px 650px #C5BA7A, 675px 700px #C5BA7A,
+                825px 750px #C5BA7A, 975px 800px #C5BA7A, 1125px 850px #C5BA7A, 1275px 800px #C5BA7A, 1400px 750px #C5BA7A,
+                1500px 650px #C5BA7A, 1600px 550px #C5BA7A, 1700px 450px #C5BA7A, 1800px 350px #C5BA7A, 1900px 250px #C5BA7A,
+                100px 50px #C5BA7A, 200px 150px #C5BA7A, 300px 250px #C5BA7A, 400px 350px #C5BA7A, 500px 450px #C5BA7A;
+            animation: twinkle 3s infinite;
+        }
+
+        .stars-pink {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow:
+                150px 200px #E879F9, 300px 100px #E879F9, 450px 300px #E879F9, 600px 150px #E879F9, 750px 250px #E879F9,
+                900px 50px #E879F9, 100px 400px #E879F9, 250px 500px #E879F9, 400px 450px #E879F9, 550px 550px #E879F9,
+                700px 600px #E879F9, 850px 500px #E879F9, 1000px 400px #E879F9, 1150px 300px #E879F9, 1300px 200px #E879F9,
+                200px 600px #E879F9, 350px 650px #E879F9, 500px 700px #E879F9, 650px 750px #E879F9, 800px 650px #E879F9,
+                950px 700px #E879F9, 1100px 750px #E879F9, 1250px 650px #E879F9, 50px 150px #E879F9, 175px 75px #E879F9,
+                325px 225px #E879F9, 475px 175px #E879F9, 625px 125px #E879F9, 775px 275px #E879F9, 925px 225px #E879F9,
+                1075px 175px #E879F9, 1225px 125px #E879F9, 125px 325px #E879F9, 275px 375px #E879F9, 425px 425px #E879F9,
+                575px 475px #E879F9, 725px 525px #E879F9, 875px 575px #E879F9, 1025px 625px #E879F9, 1175px 575px #E879F9,
+                75px 550px #E879F9, 225px 500px #E879F9, 375px 600px #E879F9, 525px 650px #E879F9, 675px 700px #E879F9,
+                825px 750px #E879F9, 975px 800px #E879F9, 1125px 850px #E879F9, 1275px 800px #E879F9, 1400px 750px #E879F9,
+                1500px 650px #E879F9, 1600px 550px #E879F9, 1700px 450px #E879F9, 1800px 350px #E879F9, 1900px 250px #E879F9,
+                100px 50px #E879F9, 200px 150px #E879F9, 300px 250px #E879F9, 400px 350px #E879F9, 500px 450px #E879F9;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* pp = política de privacidad */
+        .pp {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .pp:target {
+            display: flex;
+        }
+
+        .pp-contenido {
+            background: linear-gradient(180deg, #1a1a2e 0%, #0f0f23 100%);
+            border: 2px solid rgba(147, 51, 234, 0.3);
+            border-radius: 1rem;
+            max-width: 800px;
+            max-height: 90vh;
+            width: 100%;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        .pp-contenido::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .pp-contenido::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .pp-contenido::-webkit-scrollbar-thumb {
+            background: rgba(147, 51, 234, 0.6);
+            border-radius: 4px;
+        }
+
+        .pp-contenido::-webkit-scrollbar-thumb:hover {
+            background: rgba(147, 51, 234, 0.8);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .cerrar-pp {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .cerrar-pp:hover {
+            background: rgba(147, 51, 234, 0.6);
+        }
+
+        /* Modal de Carta de Amor */
+        .fbgv {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFC8D0 0%, #F9F3C8 100%);
+            z-index: 10000;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.5s ease;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .fbgv:target {
+            display: flex;
+        }
+
+        /* Contenedor de la Carta */
+        .fbgvc {
+            background: linear-gradient(to bottom, #FFF5F7 0%, #FFFEF5 100%);
+            border-left: 40px solid #FFC8D0;
+            border-radius: 8px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 3rem 2.5rem;
+            position: relative;
+            animation: slideUp 0.6s ease;
+            box-shadow: 0 30px 80px rgba(255, 200, 208, 0.6);
+            color: #5a4a4a;
+        }
+
+        /* Espiral del cuaderno */
+        .fbgvc::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 20px;
+            bottom: 20px;
+            width: 30px;
+            background: repeating-linear-gradient(to bottom,
+                    transparent,
+                    transparent 15px,
+                    rgba(255, 200, 208, 0.4) 15px,
+                    rgba(255, 200, 208, 0.4) 20px,
+                    transparent 20px,
+                    transparent 35px);
+        }
+
+        /* Scrollbar personalizado */
+        .fbgvc::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .fbgvc::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+
+        .fbgvc::-webkit-scrollbar-thumb {
+            background: rgba(255, 200, 208, 0.6);
+            border-radius: 4px;
+        }
+
+        .fbgvc::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 200, 208, 0.8);
+        }
+
+        /* Botón cerrar */
+        .fbgv-cerrar {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 200, 208, 0.9);
+            color: #5a4a4a;
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 200, 208, 0.5);
+            z-index: 10001;
+        }
+
+        .fbgv-cerrar:hover {
+            background: rgba(255, 200, 208, 1);
+            transform: rotate(90deg);
+        }
+
+        /* Título de la carta */
+        .fbgv-titulo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #FF8FA3;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Secciones de meses */
+        .fbgv-meses {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #D4A5A5;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .fbgv-subtitulo {
+            font-size: 0.9rem;
+            color: #9a8a8a;
+            text-align: right;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* Contenido de la carta */
+        .fbgv-contenido {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #5a4a4a;
+            text-align: left;
+            margin-bottom: 2rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .fbgv-contenido p {
+            margin-bottom: 1rem;
+        }
+
+        /* Separador entre secciones */
+        .fbgv-separador {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #FFC8D0, transparent);
+            margin: 2.5rem 0;
+        }
+
+        /* Estrella brillante (easter egg) */
+        .fbgv-estrella {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ffd700;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow:
+                0 0 10px #ffd700,
+                0 0 20px #ffd700,
+                0 0 30px #ffd700;
+            animation: pulso-estrella 1.5s infinite;
+        }
+
+        .fbgv-estrella:hover {
+            transform: scale(1.5);
+            box-shadow:
+                0 0 25px #ffd700,
+                0 0 50px #ffd700,
+                0 0 75px #ffd700;
+        }
+
+        @keyframes pulso-estrella {
+
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        /* Fotos flotantes en el fondo del modal */
+        .fbgv-foto {
+            position: absolute;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(255, 200, 208, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            object-fit: cover;
+            z-index: 1;
+            animation: fadeInOut 8s ease-in-out infinite;
+        }
+
+        /* Corazones flotantes */
+        .fbgv-corazon {
+            position: absolute;
+            font-size: 24px;
+            z-index: 1;
+            animation: fadeInOut 6s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes fadeInOut {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white" itemscope itemtype="https://schema.org/WebPage">
+
+    <!-- Política de Privacidad -->
+    <div id="pp" class="pp" itemscope itemtype="https://schema.org/PrivacyPolicy">
+        <div class="pp-contenido">
+            <a href="#" class="cerrar-pp">×</a>
+            <meta itemprop="url" content="https://streamverse.com/pp">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center" itemprop="name">
+                <span class="text-purple-500">Política de Privacidad</span>
+            </h2>
+
+            <p class="text-gray-400 text-center mb-8 text-sm" itemprop="dateModified">
+                Última actualización: <span>09 de diciembre de 2025</span>
+            </p>
+            <meta itemprop="datePublished" content="2025-12-09" />
+            <meta itemprop="publisher" content="Sebastian Gerardino Padilla" />
+
+            <div class="space-y-6 text-gray-300 text-sm" itemprop="text">
+                <!-- Introducción -->
+                <section>
+                    <h3 class="text-xl font-bold text-white mb-3">1. Introducción</h3>
+                    <p class="leading-relaxed">
+                        StreamVerse como compañía fiel y comprometida con la privacidad de nuestros usuarios, se
+                        compromete a proteger todos tus datos personales que ingreses a nuestra página web y
+                        plataformas. Esta Política de Privacidad tiene la finalidad de explicar cómo recopilamos,
+                        usamos, compartimos y protegemos tu información cuando utilizas nuestros servicios.
+                    </p>
+                </section>
+
+                <!-- Información Recopilada -->
+                <section>
+                    <h3 class="text-xl font-bold text-white mb-3">2. Información que Recopilamos</h3>
+                    <p class="leading-relaxed mb-3">
+                        Recopilamos diferentes tipos de información para proporcionarte y mejorar nuestros servicios:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li>Información de cuenta: Nombre, dirección de correo electrónico, contraseña</li>
+                        <li>Información de uso: Contenido que ves, tiempo de visualización, preferencias</li>
+                        <li>Información del dispositivo: Tipo de dispositivo, sistema operativo, dirección IP</li>
+                        <li>Información de pago: Detalles de tarjeta de crédito (procesados de forma segura)</li>
+                    </ul>
+                </section>
+
+                <!-- Cómo Usamos la Información Recopilada -->
+                <section>
+                    <h3 class="text-xl font-bold text-white mb-3">3. Cómo Usamos tu Información</h3>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li>Proporcionar y mantener nuestros servicios de streaming</li>
+                        <li>Personalizar tu experiencia y recomendaciones de contenido</li>
+                        <li>Procesar pagos y gestionar suscripciones</li>
+                        <li>Comunicarnos contigo sobre actualizaciones y novedades</li>
+                        <li>Mejorar nuestros servicios y desarrollar nuevas funcionalidades</li>
+                    </ul>
+                </section>
+
+                <!-- Compartir la Información Recopilada -->
+                <section>
+                    <h3 class="text-xl font-bold text-white mb-3">4. Compartir tu Información</h3>
+                    <p class="leading-relaxed mb-3">
+                        No vendemos tu información personal a nadie más. Solamente la compartimos con:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li>Con proveedores de servicios que nos ayudan a operar nuestra plataforma</li>
+                        <li>Cuando sea requerido por ley o para proteger nuestros derechos legales</li>
+                        <li>Con tu consentimiento explícito</li>
+                    </ul>
+                    <p class="leading-relaxed mb-3 mt-3">
+                        Puedes confiar en nosotros! Queremos brindarte la mejor experiencia posible.
+                    </p>
+                </section>
+
+                <!-- Cookies -->
+                <section>
+                    <h3 class="text-xl font-bold text-white mb-3">5. Cookies y Tecnologías Similares</h3>
+                    <p class="leading-relaxed">
+                        Utilizamos cookies y tecnologías similares para mejorar tu experiencia!
+                    </p>
+                </section>
+
+                <!-- Seguridad -->
+                <section>
+                    <h3 class="text-xl font-bold text-white mb-3">6. Seguridad de los Datos</h3>
+                    <p class="leading-relaxed">
+                        Implementamos medidas de seguridad técnicas y organizativas apropiadas para proteger tus datos.
+                    </p>
+                </section>
+
+                <!-- Derechos -->
+                <section>
+                    <h3 class="text-xl font-bold text-white mb-3">7. Tus Derechos</h3>
+                    <p class="leading-relaxed mb-3">
+                        De acuerdo con las leyes de protección de datos aplicables, tienes derecho a:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 ml-4">
+                        <li>Acceder a tu información personal</li>
+                        <li>Corregir información inexacta o incompleta</li>
+                        <li>Solicitar la eliminación de tu información</li>
+                        <li>Oponerte al procesamiento de tu información</li>
+                        <li>Solicitar la portabilidad de tus datos</li>
+                    </ul>
+                </section>
+
+                <!-- Contacto -->
+                <section>
+                    <h3 class="text-xl font-bold text-white mb-3">8. Contacto</h3>
+                    <p class="leading-relaxed mb-3">
+                        Si tienes preguntas sobre esta Política de Privacidad o temas relacionados, contacta al jefe:
+                    </p>
+                    <div class="p-4 bg-gray-800 bg-opacity-50 rounded-lg">
+                        <p class="mb-1"><strong>Email:</strong> sebastiangerardino@streamverse.com</p>
+                        <p><strong>Teléfono:</strong>+34 627 88 76 77</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Botón Aceptar -->
+            <div class="mt-8 flex justify-center">
+                <a href="#"
+                    class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-lg transition transform hover:scale-105">
+                    Aceptar y Continuar!
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carta de Amor (Easter Egg) -->
+    <div id="fbgv" class="fbgv">
+        <a href="#" class="fbgv-cerrar">×</a>
+        <div class="fbgvc">
+            <!-- Sección 1: Pasado (Julio - Diciembre) -->
+            <div class="fbgv-meses">July · August · September · October · November · December</div>
+            <div class="fbgv-subtitulo"></div>
+
+            <div class="fbgv-titulo">♡ HAPPY HALF A YEAR BABE!!! ♡</div>
+
+            <div class="fbgv-contenido">
+                <p>idk if this thing works and if you will see it correctly, but praying it does.</p>
+
+                <p>walking with you has been a journey, i've never been able to experience something like this before
+                    where i've learned so much just by being in a relationship with you, but i thank God for all the
+                    good and bad things that led me to you 6 months ago.</p>
+
+                <p>sincerely, it's been amazing getting closer to you. Not only has it been fascinating to get to know
+                    the sweet, beautiful but also niche and (in the most positive way possible because i'm just like
+                    that too) weird girl that you are, but being in this journey with you has shown and taught me so
+                    many things that God wanted to show me through the precious woman that you are. my words are little
+                    right now
+                    compared to what I feel and would love to express about you, my love.</p>
+            </div>
+
+            <!-- Separador -->
+            <div class="fbgv-separador"></div>
+
+            <!-- Sección 2: Futuro (Enero - Junio) -->
+            <div class="fbgv-meses">January · February · March · April · May · June</div>
+            <div class="fbgv-subtitulo"></div>
+
+            <div class="fbgv-contenido">
+                <p>i don't know what the future holds...</p>
+                <p>but one thing I do know (actually, two)</p>
+
+                <p>1. God's with us on our side, and that means the world cuz everything's gonna go right. ♡</p>
+
+                <p>2. I love you, and I wanna marry you. The Lord knows my heart and how much I long for it.</p>
+
+                <p>I pray this year, not just for us individually, though specially, but also in our relationship, we
+                    may
+                    continue to grow in the knowledge of God in this period of time, that we may get close to Him to
+                    experience the joy and the goodness that is to be along His side and to know Him. That that
+                    closeness to God may lead us to love each other in the right way, the best way possible, so we can
+                    live the most fulfilling life here on earth together, with nothing ever created being able to ever
+                    set us apart.</p>
+
+                <p>Baby, my bug, my bibi.</p>
+                <p>I love you with all my heart. Happy half a year. ♡</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <!-- Header -->
+    <header class="bg-black bg-opacity-70 backdrop-blur-sm fixed w-full top-0 z-50 h-20 hidden md:flex items-center"
+        itemscope itemtype="https://schema.org/WPHeader">
+        <nav class="container mx-auto px-6" itemscope itemtype="https://schema.org/SiteNavigationElement">
+            <div class="relative flex items-center justify-between h-20">
+                <!-- Logo de StreamVerse -->
+                <div class="flex items-center space-x-2 ml-8" itemprop="publisher" itemscope
+                    itemtype="https://schema.org/Organization">
+                    <a href="#inicio">
+                        <img src="imgs/favicon.png" alt="Logo StreamVerse" class="w-20 h-15 px-5" width="40" height="40"
+                            itemprop="logo">
+                        <meta itemprop="name" content="StreamVerse" />
+                        <meta itemprop="url" content="https://streamverse.com" />
+                    </a>
+                </div>
+
+                <!-- Links de Navegación -->
+                <ul
+                    class="hidden md:flex items-center space-x-32 list-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <li><a href="#caracteristicas"
+                            class="text-gray-300 hover:text-white transition text-md uppercase tracking-wide">CARACTERÍSTICAS</a>
+                    </li>
+                    <li><a href="#productos"
+                            class="text-gray-300 hover:text-white transition text-md uppercase tracking-wide">PRODUCTOS</a>
+                    </li>
+                    <li><a href="#socios"
+                            class="text-gray-300 hover:text-white transition text-md uppercase tracking-wide">SOCIOS</a>
+                    </li>
+                    <li><a href="#novedades"
+                            class="text-gray-300 hover:text-white transition text-md uppercase tracking-wide">NOVEDADES</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido Prncipal -->
+    <main itemscope itemtype="https://schema.org/WebPage">
+
+        <div class="stars-golden" style="top: 0; left: 0; z-index: 1;"></div>
+        <!-- Sección Hero -->
+        <section id="inicio" class="difuminado-inicio flex items-center justify-center pt-20 pb-32 px-6 relative"
+            style="min-height: 120vh;" itemscope itemtype="https://schema.org/Product">
+            <div class="container mx-auto text-center max-w-4xl relative z-10">
+
+                <!-- Texto LANZAMIENTO 2026 -->
+                <div class="inline-block mb-6">
+                    <span class="text-white text-sm font-semibold uppercase tracking-wider" itemprop="releaseDate"
+                        content="2026">Lanzamiento 2026</span>
+                </div>
+
+                <!-- Header Principal -->
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-6">
+                    <span class="streamversetext" itemprop="name">StreamVerse</span>
+                </h1>
+
+                <!-- Subheader -->
+                <p class="text-gray-400 text-lg md:text-xl mb-10" itemprop="description">
+                    el servicio de streaming de próxima generación!
+                </p>
+
+                <!-- Botones Principales -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#caracteristicas"
+                        class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-lg transition">
+                        Leer Más
+                    </a>
+                    <a href="#novedades"
+                        class="border border-gray-600 hover:border-gray-500 text-white-300 font-semibold px-8 py-3 rounded-lg transition">
+                        Suscríbete al boletín para actualizaciones
+                    </a>
+                </div>
+            </div>
+
+            <!-- Arco de Separación -->
+            <div class="absolute bottom-0 left-0 w-full overflow-hidden" style="line-height: 0;">
+                <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="width: 100%; height: 120px;">
+                    <path d="M0,0 Q600,120 1200,0 L1200,120 L0,120 Z" style="fill: rgba(22, 18, 33, 0.6);"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Sección Características -->
+        <section id="caracteristicas" class="relative py-48 px-6 overflow-hidden"
+            style="background-color: rgba(22, 18, 33, 0.6); min-height: 120vh;" itemscope
+            itemtype="https://schema.org/ItemList">
+
+            <!-- Fondo de Estrellas -->
+            <div class="stars-white" style="top: 0; left: 0; z-index: 1;">
+            </div>
+
+            <!-- Efecto de difuminado -->
+            <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-[2400px] h-[600px] rounded-full pointer-events-none"
+                style="background-color: #392D2D; filter: blur(295px); z-index: 0;">
+            </div>
+
+            <div class="container mx-auto max-w-6xl relative z-10">
+                <!-- Header Sección -->
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4" itemprop="name">
+                        <span style="color: #C5BA7A;">Transmite</span> <span class="text-white">lo que quieras, donde
+                            quieras</span>
+                    </h2>
+                    <p class="text-lg" style="color: #BABABA;" itemprop="description">
+                        Hemos creado la plataforma de streaming más avanzada con las características que más te gustan.
+                    </p>
+                    <meta itemprop="numberOfItems" content="5" />
+                </div>
+
+                <!-- Tarjetas de Características -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6 justify-items-center">
+                    <!-- 4K y HD -->
+                    <article
+                        class="rounded-xl p-5 border border-gray-700 hover:border-purple-500 transition w-full max-w-[280px]"
+                        style="background-color: #2A2A2A;" itemscope itemtype="https://schema.org/ItemList"
+                        itemprop="itemListElement">
+                        <div class="mb-4">
+                            <img src="imgs/tv.png" alt="4K y HD" class="w-10 h-10 object-contain" itemprop="image" />
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2" style="color: #9A84D7;" itemprop="name">4K y HD</h3>
+                        <p class="text-xs" style="color: #BABABA;" itemprop="description">
+                            Calidad alta con soporte para 4K y HD en todo el contenido.
+                        </p>
+                    </article>
+
+                    <!-- Rapidez Inigualable -->
+                    <article
+                        class="rounded-xl p-5 border border-gray-700 hover:border-purple-500 transition w-full max-w-[280px]"
+                        style="background-color: #2A2A2A;" itemscope itemtype="https://schema.org/ItemList"
+                        itemprop="itemListElement">
+                        <div class="mb-4">
+                            <img src="imgs/thunderbolt.png" alt="Rapidez Inigualable" class="w-10 h-10 object-contain"
+                                itemprop="image" />
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2" style="color: #9A84D7;" itemprop="name">Rapidez
+                            Inigualable
+                        </h3>
+                        <p class="text-xs" style="color: #BABABA;" itemprop="description">
+                            Streaming instantáneo sin interrupciones, impulsado por nuestros servidores globales.
+                        </p>
+                    </article>
+
+                    <!-- Contenido Global -->
+                    <article
+                        class="rounded-xl p-5 border border-gray-700 hover:border-purple-500 transition w-full max-w-[280px]"
+                        style="background-color: #2A2A2A;" itemscope itemtype="https://schema.org/ItemList"
+                        itemprop="itemListElement">
+                        <div class="mb-4">
+                            <img src="imgs/global.png" alt="Contenido Global" class="w-10 h-10 object-contain"
+                                itemprop="image" />
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2" style="color: #9A84D7;" itemprop="name">Contenido Global
+                        </h3>
+                        <p class="text-xs" style="color: #BABABA;" itemprop="description">
+                            Accede a contenido exclusivo de todo el mundo. Todo en un solo lugar.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto justify-items-center">
+
+                    <!-- Visualización Offline -->
+                    <article
+                        class="rounded-xl p-5 border border-gray-700 hover:border-purple-500 transition w-full max-w-[280px]"
+                        style="background-color: #2A2A2A;" itemscope itemtype="https://schema.org/ItemList"
+                        itemprop="itemListElement">
+                        <div class="mb-4">
+                            <img src="imgs/offline.png" alt="Visualización Offline" class="w-10 h-10 object-contain"
+                                itemprop="image" />
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2" style="color: #9A84D7;" itemprop="name">Visualización
+                            Offline
+                        </h3>
+                        <p class="text-xs" style="color: #BABABA;" itemprop="description">
+                            Descarga tus series y películas favoritas para verlas en cualquier momento sin conexión a
+                            internet.
+                        </p>
+                    </article>
+
+                    <!-- Cuenta Familiar -->
+                    <article
+                        class="rounded-xl p-5 border border-gray-700 hover:border-purple-500 transition w-full max-w-[280px]"
+                        style="background-color: #2A2A2A;" itemscope itemtype="https://schema.org/ItemList"
+                        itemprop="itemListElement">
+                        <div class="mb-4">
+                            <img src="imgs/familyshare.png" alt="Cuenta Familiar" class="w-10 h-10 object-contain"
+                                itemprop="image" />
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2" style="color: #9A84D7;" itemprop="name">Cuenta Familiar
+                        </h3>
+                        <p class="text-xs" style="color: #BABABA;" itemprop="description">
+                            Crea hasta 6 perfiles con controles personales y contenido apropiado para cada edad.
+                        </p>
+                        <meta itemprop="audience" content="Families" />
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección StreamGun -->
+        <section id="productos" class="relative py-24 px-6 bg-gradient-to-b from-gray-900 to-black overflow-hidden"
+            itemscope itemtype="https://schema.org/Product">
+            <div class="container mx-auto max-w-6xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                    <!-- Imagen StreamGun -->
+                    <div class="relative">
+                        <div
+                            class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 p-8">
+                            <img src="imgs/streamgun.png" alt="StreamGun Console" class="w-full h-auto rounded-lg"
+                                itemprop="image" />
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Fecha de Lanzamiento StreamGun-->
+                        <div class="inline-block">
+                            <span class="text-purple-400 text-xs font-semibold uppercase tracking-wider">
+                                FECHA DE LANZAMIENTO POR ANUNCIAR
+                            </span>
+                        </div>
+
+                        <!-- Título StreamGun -->
+                        <h2 class="text-4xl md:text-5xl font-bold text-white" itemprop="name">
+                            Presentando el StreamGun
+                        </h2>
+                        <meta itemprop="brand" content="StreamVerse" />
+
+                        <!-- Descripción StreamGun -->
+                        <p class="text-gray-400 text-lg" itemprop="description">
+                            Nuestra revolucionaria consola de juegos y streaming, todo en uno.
+                        </p>
+                        <div class="pt-4">
+                            <h3 class="text-2xl font-bold text-white mb-4">
+                                Proyector portátil todo en uno
+                            </h3>
+                            <p class="text-gray-400 mb-6">
+                                Nuestra revolucionaria consola de juegos y streaming, todo en uno.
+                            </p>
+                        </div>
+
+                        <!-- Características StreamGun -->
+                        <div class="space-y-4">
+                            <!-- Proyector Integrado -->
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center">
+                                    <img src="imgs/projector.png" alt="Proyector Integrado"
+                                        class="w-6 h-6 text-purple-400" />
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold mb-1">Proyector Integrado</h4>
+                                    <p class="text-gray-400 text-sm">
+                                        Proyector integrado para proyectar tus juegos y películas favoritas en cualquier
+                                        momento.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Juegos y Streaming -->
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center">
+                                    <img src="imgs/controller.png" alt="Juegos y Streaming"
+                                        class="w-6 h-6 text-purple-400" />
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold mb-1">Juegos y Streaming</h4>
+                                    <p class="text-gray-400 text-sm">
+                                        Juega, mira películas y transmite contenido todo en un solo dispositivo.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Funciones Comunitarias -->
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center">
+                                    <img src="imgs/familyshare.png" alt="Funciones Comunitarias"
+                                        class="w-6 h-6 text-purple-400" />
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold mb-1">Funciones Comunitarias</h4>
+                                    <p class="text-gray-400 text-sm">
+                                        Conéctate con amigos y mira juntos, sin importar dónde estés.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Precios y Preventa -->
+                        <div class="pt-6 flex items-center gap-6" itemscope itemprop="offers"
+                            itemtype="https://schema.org/Offer">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-1">Precio Especial de Preventa</p>
+                                <p class="text-3xl font-bold text-yellow-500">
+                                    <span itemprop="price" content="249.99">249.99</span>
+                                    <span itemprop="priceCurrency" content="EUROS">€ EUROS</span>
+                                </p>
+                                <meta itemprop="availability" content="https://schema.org/PreOrder" />
+                            </div>
+                            <a
+                                class="bg-purple-600 hover:bg-purple-700 hover:text-yellow-500 text-white font-semibold px-8 py-3 rounded-lg transition transform hover:scale-105">
+                                PREORDENAR AHORA!
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Socios y Boletín de Novedades -->
+        <section id="socios" class="relative py-32 px-6 overflow-hidden"
+            style="background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 100%);" itemscope
+            itemtype="https://schema.org/ItemList">
+
+            <!-- Fondo de Estrellas Socios -->
+            <div class="stars-white" style="top: 0; left: 0; z-index: 1;"></div>
+
+            <div class="container mx-auto max-w-6xl relative z-10">
+                <!-- Header de Socios -->
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4" itemprop="name">
+                        <span style="color: #5de3a7;">Asociados</span> <span class="text-white">con los Mejores</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg max-w-2xl mx-auto" itemprop="description">
+                        Unimos fuerzas con las principales compañías de entretenimiento del mundo para brindarte acceso
+                        sin precedentes a contenido premium.
+                    </p>
+                    <meta itemprop="numberOfItems" content="10" />
+                </div>
+
+                <!-- Línea -->
+                <div class="w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent mb-16"></div>
+
+                <!-- Logos de Socios -->
+                <div class="bg-black bg-opacity-50 rounded-2xl p-12 mb-20 backdrop-blur-sm border border-gray-800">
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center justify-items-center">
+
+                        <!-- Netflix -->
+                        <a href="https://www.netflix.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/netflix.png" alt="Netflix" class="max-w-full max-h-full object-contain"
+                                itemprop="image" />
+                        </a>
+
+                        <!-- HBO -->
+                        <a href="https://www.hbo.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/hbo.png" alt="HBO" class="max-w-full max-h-full object-contain"
+                                itemprop="image" />
+                        </a>
+
+                        <!-- Prime Video -->
+                        <a href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/primevideo.png" alt="Prime Video"
+                                class="max-w-full max-h-full object-contain" itemprop="image" />
+                        </a>
+
+                        <!-- Disney+ -->
+                        <a href="https://www.disneyplus.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/disneyplus.png" alt="Disney+" class="max-w-full max-h-full object-contain"
+                                itemprop="image" />
+                        </a>
+
+                        <!-- Hulu -->
+                        <a href="https://www.hulu.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/hulu.png" alt="Hulu" class="max-w-full max-h-full object-contain"
+                                itemprop="image">
+                        </a>
+
+                        <!-- Paramount -->
+                        <a href="https://www.paramountplus.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/paramount.png" alt="Paramount" class="max-w-full max-h-full object-contain"
+                                itemprop="image" />
+                        </a>
+
+                        <!-- DAZN -->
+                        <a href="https://www.dazn.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/dazn.png" alt="DAZN" class="max-w-full max-h-full object-contain"
+                                itemprop="image" />
+                        </a>
+
+                        <!-- MGM -->
+                        <a href="https://www.mgm.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/mgm.png" alt="MGM" class="max-w-full max-h-full object-contain"
+                                itemprop="image" />
+                        </a>
+
+                        <!-- YouTube -->
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/youtube.png" alt="YouTube" class="max-w-full max-h-full object-contain"
+                                itemprop="image" />
+                        </a>
+
+                        <!-- Crunchyroll -->
+                        <a href="https://www.crunchyroll.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-24 h-16 flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <img src="imgs/crunchyroll.png" alt="Crunchyroll"
+                                class="max-w-full max-h-full object-contain" itemprop="image">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sección de Boletín -->
+                <div class="pt-20"></div>
+                <div id="novedades" class="max-w-3xl mx-auto relative mb-20" itemscope
+                    itemtype="https://schema.org/EmailMessage">
+                    <!-- Estrellas Rosas -->
+                    <div class="stars-pink" style="top: 0; left: 0; z-index: 0;"></div>
+
+                    <div class="relative rounded-3xl p-12 border-2 border-purple-500 border-opacity-30 bg-gradient-to-br from-purple-900 from-opacity-10 to-transparent backdrop-blur-sm"
+                        style="z-index: 1;">
+                        <div class="text-center mb-8">
+                            <h3 class="text-3xl md:text-4xl font-bold mb-4" itemprop="name">
+                                Únete a nuestro <span style="color: #E879F9;">Boletín de Noticias</span>
+                            </h3>
+                            <p class="text-gray-400" itemprop="description">
+                                Únete a nuestro boletín de noticias ppara obtener las últimas novedades y promociones de
+                                StreamVerse.
+                            </p>
+                        </div>
+
+                        <!-- Formulario -->
+                        <form class="space-y-6" action="submit.php" method="POST">
+                            <!-- Datos Personales -->
+                            <div class="space-y-4">
+                                <h4 class="text-xl font-semibold text-white text-left">Datos Personales</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="name" class="block text-sm text-gray-400 mb-2">Nombre</label>
+                                        <input type="text" id="name" name="name" placeholder="nombre" required
+                                            class="w-full px-6 py-3 rounded-lg bg-black bg-opacity-50 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition" />
+                                    </div>
+                                    <div>
+                                        <label for="lastName" class="block text-sm text-gray-400 mb-2">Apellidos</label>
+                                        <input type="text" id="lastName" name="lastName" placeholder="apellidos"
+                                            required
+                                            class="w-full px-6 py-3 rounded-lg bg-black bg-opacity-50 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition" />
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm text-gray-400 mb-2">Correo
+                                        Electrónico</label>
+                                    <input type="email" id="email" name="email" placeholder="tucorreo@correo.com"
+                                        required
+                                        class="w-full px-6 py-3 rounded-lg bg-black bg-opacity-50 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition" />
+                                </div>
+                            </div>
+
+                            <!-- Política de Privacidad -->
+                            <div class="flex items-start gap-3">
+                                <input type="checkbox" id="privacy" name="privacyAccepted" required
+                                    class="mt-1 w-5 h-5 rounded border-gray-700 bg-black bg-opacity-50 text-purple-600 focus:ring-purple-500 focus:ring-2 cursor-pointer" />
+                                <label for="privacy" class="text-sm text-gray-400 cursor-pointer">
+                                    He leído y acepto la
+                                    <a href="#pp" class="text-purple-400 hover:text-purple-300 underline transition">
+                                        política de privacidad
+                                    </a>
+                                </label>
+                            </div>
+
+                            <!-- Botón Submit -->
+                            <div class="flex justify-center">
+                                <button type="submit" id="submit"
+                                    class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-lg transition transform hover:scale-105">
+                                    Suscribirse
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8" itemscope itemtype="https://schema.org/WPFooter">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+                <!-- Política de Privacidad -->
+                <div class="flex flex-col md:flex-row gap-3 text-gray-400">
+                    <a href="#pp" class="hover:text-white transition px-5">Política de Privacidad</a>
+                    <a href="#contacto" class="hover:text-white transition px-5">Contáctanos</a>
+                    <a href="#trabajo" class="hover:text-white transition px-5">Trabaja con Nosotros</a>
+                </div>
+
+                <!-- Derechos de Autor -->
+                <div class="text-gray-400">
+                    <p itemprop="copyrightNotice">
+                        Web hecho por <span class="text-purple-500 hover:text-purple-400">Sebastian Gerardino ©
+                            2026</span>
+                    </p>
+                    <meta itemprop="copyrightYear" content="2026">
+                    <meta itemprop="copyrightHolder" content="Sebastian Gerardino Padilla">
+                </div>
+                <div class="flex justify-center items-center">
+
+                </div>
+            </div>
+    </footer>
+
+    <script>
+        // Easter Egg - Estrella Brillante para Carta de Amor
+        function crearEstrellaEasterEgg() {
+            // Obtener la sección de características
+            const seccionCaracteristicas = document.getElementById('caracteristicas');
+
+            if (!seccionCaracteristicas) {
+                console.error('No se encontró la sección de características');
+                return;
+            }
+
+            const estrella = document.createElement('a');
+            estrella.href = '#fbgv';
+            estrella.className = 'fbgv-estrella';
+
+            // Obtener las dimensiones y posición de la sección
+            const rect = seccionCaracteristicas.getBoundingClientRect();
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            // Generar posición aleatoria DENTRO de la sección de características
+            // Evitar los bordes para que sea visible
+            const randomX = Math.random() * (rect.width - 100) + rect.left + 50;
+            const randomY = Math.random() * (rect.height - 100) + rect.top + scrollTop + 50;
+
+            estrella.style.left = randomX + 'px';
+            estrella.style.top = randomY + 'px';
+
+            // Añadir tooltip al pasar el mouse
+            estrella.title = '✨ Click me!';
+
+            document.body.appendChild(estrella);
+        }
+
+        // Crear la estrella cuando la página cargue
+        window.addEventListener('load', crearEstrellaEasterEgg);
+
+        // Recrear la estrella si se redimensiona la ventana
+        window.addEventListener('resize', function () {
+            const estrellaExistente = document.querySelector('.fbgv-estrella');
+            if (estrellaExistente) {
+                estrellaExistente.remove();
+                crearEstrellaEasterEgg();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
